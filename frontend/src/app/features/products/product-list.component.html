@@ -1,0 +1,11 @@
+@if (loading()) {
+  <p class="state">Đang tải sản phẩm…</p>
+} @else if (error()) {
+  <p class="state error">{{ error() }}</p>
+} @else {
+  <div class="product-grid">
+    @for (p of products(); track p.id) {
+      <app-product-card [product]="p" (addToCart)="onAddToCart($event)" />
+    }
+  </div>
+}

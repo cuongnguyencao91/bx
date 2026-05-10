@@ -1,0 +1,8 @@
+<div class="product-card">
+  <img [src]="product().imageUrl" [alt]="product().name" class="product-image" />
+  <div class="product-info">
+    <div class="product-name">{{ product().name }}</div>
+    <div class="product-price">{{ formatVnd(product().price) }}</div>
+    <button type="button" class="buy-btn" (click)="onBuy()">Mua ngay</button>
+  </div>
+</div>

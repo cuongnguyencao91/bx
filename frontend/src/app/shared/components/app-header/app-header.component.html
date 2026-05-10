@@ -1,0 +1,14 @@
+<header>
+  <a routerLink="/" class="logo">BlueTech</a>
+  <nav>
+    <ul>
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Trang chủ</a></li>
+      <li><a routerLink="/" fragment="products">Sản phẩm</a></li>
+      <li><a href="#">Khuyến mãi</a></li>
+      <li><a href="#">Liên hệ</a></li>
+      <li>
+        <a routerLink="/checkout" class="cart-link">Giỏ hàng ({{ cart.totalQuantity() }})</a>
+      </li>
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa Hàng Công Nghệ - BlueTech</title>
+    <style>
+        /* CSS: Thiết lập phong cách và giao diện */
+        :root {
+            --primary-color: #007bff;
+            --dark-blue: #0056b3;
+            --white: #ffffff;
+            --light-gray: #f4f4f4;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Menu */
+        header {
+            background-color: var(--primary-color);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(rgba(0, 123, 255, 0.8), rgba(0, 86, 179, 0.8)), 
+                        url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .banner h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .banner p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* Danh sách sản phẩm */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark-blue);
+            font-size: 2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--dark-blue);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        /* Responsive cho Mobile */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+            }
+            nav ul {
+                margin-top: 15px;
+            }
+            .banner h1 {
+                font-size: 2rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr; /* 1 cột trên điện thoại */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Menu -->
+    <header>
+        <a href="#" class="logo">BlueTech</a>
+        <nav>
+            <ul>
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#">Sản phẩm</a></li>
+                <li><a href="#">Khuyến mãi</a></li>
+                <li><a href="#">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+        <h1>Công Nghệ Mới Nhất</h1>
+        <p>Khám phá bộ sưu tập thiết bị điện tử hiện đại với ưu đãi cực sốc trong tháng này.</p>
+    </section>
+
+    <!-- Danh sách sản phẩm -->
+    <div class="container">
+        <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+        <div class="product-grid">
+            
+            <!-- Sản phẩm 1 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/300/200?random=1" alt="Sản phẩm 1" class="product-image">
+                <div class="product-info">
+                    <div class="product-name">iPhone 15 Pro Max</div>
+                    <div class="product-price">34.990.000₫</div>
+                    <button class="buy-btn">Mua ngay</button>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 2 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/300/200?random=2" alt="Sản phẩm 2" class="product-image">
+                <div class="product-info">
+                    <div class="product-name">MacBook Air M2</div>
+                    <div class="product-price">26.500.000₫</div>
+                    <button class="buy-btn">Mua ngay</button>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 3 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/300/200?random=3" alt="Sản phẩm 3" class="product-image">
+                <div class="product-info">
+                    <div class="product-name">Tai nghe Sony WH-1000XM5</div>
+                    <div class="product-price">8.490.000₫</div>
+                    <button class="buy-btn">Mua ngay</button>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 4 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/300/200?random=4" alt="Sản phẩm 4" class="product-image">
+                <div class="product-info">
+                    <div class="product-name">Đồng hồ Apple Watch S9</div>
+                    <div class="product-price">10.200.000₫</div>
+                    <button class="buy-btn">Mua ngay</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Chân trang -->
+    <footer>
+        <p>&copy; 2023 BlueTech Store. Tất cả quyền được bảo lưu.</p>
+        <p>Thiết kế bởi BlueTech Team</p>
+    </footer>
+
+    <!-- JavaScript: Xử lý sự kiện -->
+    <script>
+        // Lấy tất cả các nút có class "buy-btn"
+        const buyButtons = document.querySelectorAll('.buy-btn');
+
+        // Lặp qua từng nút và thêm sự kiện click
+        buyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Lấy tên sản phẩm nằm cùng trong card với nút vừa bấm
+                const productName = this.parentElement.querySelector('.product-name').innerText;
+                
+                // Hiển thị thông báo
+                alert('Đã thêm sản phẩm "' + productName + '" vào giỏ hàng thành công!');
+            });
+        });
+    </script>
+
+</body>
+</html>

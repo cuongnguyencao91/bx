@@ -1,0 +1,21 @@
+<div class="checkout">
+  <h1>Thanh toán</h1>
+
+  @if (!lines().length) {
+    <p class="empty">Giỏ hàng trống. <a routerLink="/">Quay lại mua sắm</a></p>
+  } @else {
+    <ul class="lines">
+      @for (line of lines(); track line.productId) {
+        <li>
+          <span class="name">{{ line.name }}</span>
+          <span class="meta">SL: {{ line.quantity }} × {{ formatVnd(line.price) }}</span>
+          <span class="sub">{{ formatVnd(line.price * line.quantity) }}</span>
+        </li>
+      }
+    </ul>
+    <p class="total">Tổng cộng: <strong>{{ formatVnd(total()) }}</strong></p>
+    <button type="button" class="confirm" (click)="confirmOrder()" [disabled]="submitting">
+      {{ submitting ? 'Đang gửi…' : 'Xác nhận đơn hàng' }}
+    </button>
+  }
+</div>
